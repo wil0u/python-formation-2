@@ -1,10 +1,4 @@
-from pathlib import Path
-import sys
+from operations_basiques.operations import multiplier
 
-src_dir = Path(r"c:\Users\wilverde\python-formation-2\python-formation-2\package\src")
-
-sys.path.insert(0, str(src_dir))
-
-import operations_basiques.operations as ob
-
-print(ob.multiplier(2, 3))
+if __name__ == '__main__':
+    print(multiplier(2, 3))

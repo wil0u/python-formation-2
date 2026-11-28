@@ -1,0 +1,57 @@
+FORMATION PYTHON — DÉROULÉ SUR DEUX JOURS
+Référence : positions des slides dans le PowerPoint original ; seulement 118 slides visibles.
+Horaires proposés : 9 h–17 h, déjeuner 12 h 30–13 h 30, pauses de 15 minutes matin et après-midi.
+Soit 6 h 30 pédagogiques par jour, 13 heures au total.
+
+JOUR 1 — EXPLORER, LIRE ET NETTOYER
+
+09:00–09:25  Accueil, autoévaluation, attentes et niveaux (slides 1–5).
+09:25–10:10  Repères Python : objets, références, interpréteur, outils (6–22 visibles).
+10:10–10:30  Ouvrir Codespaces et retrouver le terminal / le noyau (23–28).
+10:30–10:45  Pause.
+10:45–11:10  Démonstration venv, installation et vérification (29–31).
+11:10–11:40  TP venv, 30 min (32).
+11:40–12:30  Matplotlib : 25 min de démo, 20 min de TP, 5 min de restitution (35–38).
+12:30–13:30  Déjeuner.
+13:30–14:00  Plotly et rapport reproductible ; Streamlit et ses curseurs (37–40).
+14:00–14:40  Objets en mémoire, calcul par blocs, démo SQLite (41–49 visibles).
+14:40–15:10  API, réponse JSON, sauvegarde et Pickle (56–65 visibles).
+15:10–15:25  Pause.
+15:25–16:05  Chaînes / regex : 20 min de démo, TP texte 15 min, retour 5 min (72–79).
+16:05–16:50  TP nettoyage RH, 45 min (80).
+16:50–17:00  Vérification commune : comptages, rejets, enregistrement 999, Job absent.
+
+JOUR 2 — RÉUTILISER, DISTRIBUER ET EXÉCUTER
+
+09:00–09:15  Réactivation des acquis, reprise d’un point bloquant.
+09:15–09:40  Itérables et itertools : parcours courts, sommes et moyennes (81–88).
+09:40–10:30  Fonctions, exceptions, pandas, standardisation commune (89–97 visibles).
+10:30–10:45  Pause.
+10:45–11:10  Classes, références, méthode et état ; démo Standardisation (100–104 visibles).
+11:10–11:55  TP classes, 45 min (105).
+11:55–12:15  Restitution : carré, produit scalaire, entrées invalides.
+12:15–12:30  Module / package : reconnaître la structure minimale (106–110).
+12:30–13:30  Déjeuner.
+13:30–14:30  TP premier package, 60 min (111) : installation, réemploi d’une fonction, wheel.
+14:30–15:10  Scripts, point d’entrée, hello_cli puis standardisation_cli (117–125).
+              Inclure 20 min de manipulation guidée et des essais --help / entrées invalides.
+15:10–15:25  Pause.
+15:25–16:05  Conventions et organisation : petits exemples projetés (139–157 visibles).
+16:05–16:35  Réemploi : python -m mon_application ; extension CLI du package (159–160).
+16:35–17:00  Synthèse par résultats, autoévaluation finale et prochaines étapes (162, 165–166).
+
+ADAPTATION AU PUBLIC
+
+Socle commun : chaque participant réussit un exemple court et sait retrouver son environnement.
+Débutants : binômes, données déjà chargées, indices progressifs, priorité au premier cas des classes.
+Intermédiaires : réaliser les deux cas et expliquer le résultat de chaque transformation.
+Avancés : extensions dans le même support, cas limites et raccord de leur fonction à la CLI.
+
+Les 118 slides servent de repères, pas de 118 exposés à durée égale. Les pages de transition,
+listes de méthodes et détails de configuration sont parcourus rapidement. Conserver les temps de TP.
+Si l’installation prend du retard, utiliser le venv préparé par le formateur puis refaire le TP à froid ;
+réduire les variantes de graphiques et les extensions, sans supprimer les objectifs annoncés.
+
+Fil conducteur : un traitement court dans un notebook, une fonction explicite, un objet si un état
+est utile, réemploi d’une fonction dans un package, puis appel depuis un script ou une CLI.
+Le guide formateur dans le dépôt donne pour chaque activité objectif, départ, résultat, indices et extension.

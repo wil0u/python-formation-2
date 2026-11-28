@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.283957,
+          48.850527
+        ]
+      },
+      "properties": {
+        "label": "55 Quai de Grenelle 75015 Paris"
+      }
+    }
+  ],
+  "source": "Exemple pédagogique local repris du support original, pas une réponse fraîche du service."
+}

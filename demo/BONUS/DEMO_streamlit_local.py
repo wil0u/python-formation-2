@@ -1,74 +1,32 @@
-#!/usr/bin/python3
-
+"""Depuis la racine : python -m streamlit run demo/BONUS/DEMO_streamlit_local.py --server.port 8501 --server.address 0.0.0.0
+Codespaces : onglet Ports, 8501, Ouvrir dans le navigateur.
 """
-requierement:
----------------
-pip install streamlit
-pip install -U scikit-learn
-pip install pandas
-
-
-
-Usage:
------
-streamlit run iris-ml-app.py
-
-"""
-
-
 import streamlit as st
 import pandas as pd
-from sklearn import datasets
+import plotly.express as px
+from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
 
-import plotly.graph_objects as go
-
-st.write("""
-# Simple Iris Flower Prediction App
-This app predicts the **Iris flower** type!
-""")
-
-st.sidebar.header('User Input Parameters')
-
-def user_input_features():
-    sepal_length = st.sidebar.slider('Sepal length', 4.3, 7.9, 5.4)
-    sepal_width = st.sidebar.slider('Sepal width', 2.0, 4.4, 3.4)
-    petal_length = st.sidebar.slider('Petal length', 1.0, 6.9, 1.3)
-    petal_width = st.sidebar.slider('Petal width', 0.1, 2.5, 0.2)
-    data = {'sepal_length': sepal_length,
-            'sepal_width': sepal_width,
-            'petal_length': petal_length,
-            'petal_width': petal_width}
-    features = pd.DataFrame(data, index=[0])
-    return features
-
-df = user_input_features()
-
-st.subheader('User Input parameters')
-st.write(df)
-
-iris = datasets.load_iris()
-X = iris.data
-Y = iris.target
-
-clf = RandomForestClassifier()
-clf.fit(X, Y)
-
-prediction = clf.predict(df)
-prediction_proba = clf.predict_proba(df)
-
-st.subheader('Class labels and their corresponding index number')
-st.write(iris.target_names)
-
-st.subheader('Prediction')
-st.write(iris.target_names[prediction])
-#st.write(prediction)
-
-st.subheader('Prediction Probability')
-st.write(prediction_proba)
-
-##### New
-st.subheader('simple graphique')
-fig = go.Figure()
-fig.add_trace(go.Scatter(x=X[0], y=X[1],mode='lines+markers', name='grp1'))
-st.plotly_chart(fig, use_container_width=True)
+st.title('Iris : une prédiction avec quatre mesures')
+st.caption('Démonstration pédagogique sur les données d’entraînement, sans évaluation du modèle.')
+iris = load_iris()
+colonnes = ['sepal_length', 'sepal_width', 'petal_length', 'petal_width']
+X = pd.DataFrame(iris.data, columns=colonnes)
+valeurs = [
+    st.sidebar.slider('Longueur du sépale (cm)', 4.3, 7.9, 5.4),
+    st.sidebar.slider('Largeur du sépale (cm)', 2.0, 4.4, 3.4),
+    st.sidebar.slider('Longueur du pétale (cm)', 1.0, 6.9, 1.3),
+    st.sidebar.slider('Largeur du pétale (cm)', 0.1, 2.5, 0.2),
+]
+entree = pd.DataFrame([valeurs], columns=colonnes)
+modele = RandomForestClassifier(random_state=42)
+modele.fit(X, iris.target)
+prediction = modele.predict(entree)[0]
+probabilites = modele.predict_proba(entree)[0]
+st.subheader('Mesures choisies')
+st.dataframe(entree, width='stretch')
+st.write('Espèce prédite :', iris.target_names[prediction])
+fig = px.bar(x=iris.target_names, y=probabilites,
+             labels={'x': 'Espèce', 'y': 'Proportion de votes des arbres'},
+             title='Sortie du modèle pour les mesures choisies', range_y=[0, 1])
+st.plotly_chart(fig, width='stretch')
