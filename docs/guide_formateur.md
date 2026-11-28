@@ -2,21 +2,28 @@
 
 Les durées ci-dessous concernent la recherche des participants. Prévoir une courte restitution dans les créneaux du déroulé. Donner d’abord l’objectif et le résultat attendu, puis distribuer les indices un à un. Constituer si possible des binômes de niveaux différents. Les extensions ne conditionnent pas la réussite du socle.
 
-## TP venv — 30 minutes — slide 32
+## TP venv — 30 minutes — diapositive 37
 
-**Objectif** : créer un environnement isolé et vérifier quel Python est utilisé.
+Depuis le terminal, à la racine du dépôt ([guide venv](guide_venv_corrige.pdf)) :
 
-**Départ** : terminal à la racine, [guide venv](guide_venv_corrige.pdf). Le formateur a déjà ouvert le Codespace ; les participants refont le venv dans leur espace.
+1. Créez et activez un environnement virtuel nommé **`venv2`**.
+2. Installez **trois packages de votre choix**.
+3. Figez votre environnement dans **`requirements2.txt`**.
 
-**Résultat attendu** : le chemin retourné par `sys.executable` se trouve dans `.venv`, pandas est importable et `python -m pip check` ne signale pas de conflit.
+**Corrigé d'exemple — Codespaces / Bash** :
 
-**Indices progressifs** :
+```bash
+python -m venv venv2
+source venv2/bin/activate
+python -m pip install requests rich Unidecode
+python -m pip freeze > requirements2.txt
+```
 
-1. `python -m venv .venv` crée le dossier ; il ne l’active pas.
-2. Bash : `source .venv/bin/activate`. PowerShell : `.\.venv\Scripts\Activate.ps1`.
-3. Installer les dépendances puis comparer `sys.executable`, `python -m pip list` et le noyau du notebook.
+Sous **PowerShell**, remplacer l'activation par `.\venv2\Scripts\Activate.ps1`.
 
-**Extension** : installer `./package` en mode éditable et produire `requirements-session.txt`. Ne pas remplacer le fichier de départ requirements.txt par un gel personnel.
+**Résultat attendu** : les trois packages choisis apparaissent avec leurs versions dans `requirements2.txt`. Leurs dépendances peuvent ajouter d'autres lignes. Le `requirements.txt` du projet reste inchangé.
+
+**Fin du TP** : `deactivate`, puis réactiver `.venv` pour la suite de la formation.
 
 ## TP Matplotlib — 20 minutes — slide 38
 

@@ -10,7 +10,7 @@ JOUR 1 — EXPLORER, LIRE ET NETTOYER
 10:10–10:30  Ouvrir Codespaces et retrouver le terminal / le noyau (23–28).
 10:30–10:45  Pause.
 10:45–11:10  Démonstration venv, installation et vérification (29–31).
-11:10–11:40  TP venv, 30 min (32).
+11:10–11:40  TP venv, 30 min : venv2, trois packages au choix, requirements2.txt.
 11:40–12:30  Matplotlib : 25 min de démo, 20 min de TP, 5 min de restitution (35–38).
 12:30–13:30  Déjeuner.
 13:30–14:00  Plotly et rapport reproductible ; Streamlit et ses curseurs (37–40).
