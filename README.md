@@ -39,7 +39,7 @@ Dans Codespaces, ouvre le port **8501** depuis l'onglet **Ports**.
 
 Données : `data/`. Résultats : `output/`.
 
-Démo formateur en local : [Notebook BigFrames sur les manchots](demo/codes_additionnels/bigframes_experiments.ipynb). Elle utilise le projet et la table configurés dans le notebook et nécessite une authentification Google Cloud ; elle se lance séparément du parcours hors ligne.
+Démo formateur en local : [Notebook BigFrames sur les manchots](demo/3.5_DEMO_bigframes.ipynb). Elle lit le jeu public Penguins, utilise le projet RetD (`retd-283409`) pour les calculs et les exports, et nécessite une authentification Google Cloud ; elle se lance séparément du parcours hors ligne.
 
 <a id="corriges-des-tp"></a>
 ## Corrigés des TP
