@@ -1,10 +1,17 @@
 from pathlib import Path
-import os, sys, json, subprocess, hashlib, importlib.metadata as metadata, time
+import os, sys, json, subprocess, hashlib, importlib.metadata as metadata, time, argparse
 import numpy as np
 import nbformat
 from nbclient import NotebookClient
 from jupyter_client import KernelManager
 from jupyter_client.kernelspec import KernelSpecManager
+
+parser = argparse.ArgumentParser(description='Vérifier les supports de formation.')
+parser.add_argument('--notebooks-only', action='store_true',
+                    help='Exécuter uniquement les notebooks et le contrôle de standardisation.')
+parser.add_argument('--save-corrections', action='store_true',
+                    help='Enregistrer les sorties exécutées dans les notebooks de correction.')
+options = parser.parse_args()
 
 REPO=Path(__file__).resolve().parents[1]
 DEST=REPO/'output/verification'
@@ -74,11 +81,22 @@ notebooks=[REPO/path for path in (
     'demo/4.3_DEMO_classe.ipynb',
     'demo/exercices/3.1_exercice_lire_corriger_erreurs_fichier.ipynb',
     'demo/exercices/4.1_exercice_classe.ipynb',
+    'demo/exercices/correction/2.1_correction_matplotlib.ipynb',
     'demo/exercices/correction/3.1_correction_lire_corriger_erreurs_fichier.ipynb',
+    'demo/exercices/correction/3.6_correction_manipulation_string.ipynb',
     'demo/exercices/correction/4.1_correction_classe.ipynb',
 )]
 for path in notebooks:
-    execute(path)
+    nb = execute(path)
+    if options.save_corrections and path.parent.name == 'correction':
+        nbformat.write(nb, path)
+
+if options.notebooks_only:
+    (DEST/'resultats_notebooks.json').write_text(
+        json.dumps({'python': sys.version, 'tests': results}, ensure_ascii=False, indent=2),
+        encoding='utf-8')
+    print(f'LES {len(notebooks)} NOTEBOOKS SONT PASSÉS', flush=True)
+    sys.exit(0)
 
 for name in ['2.2_DEMO_Plotly.ipynb','3.2_DEMO_sqlite.ipynb','3.4_DEMO_pickle.ipynb','4.3_DEMO_classe.ipynb']:
     path=REPO/'demo'/name
@@ -97,6 +115,7 @@ execute(api,'erreur HTTP',"from unittest.mock import Mock, patch\nimport request
 
 record('CLI hello défaut',command(['scripts_autonomes/hello_cli.py']))
 record('CLI hello nom',command(['scripts_autonomes/hello_cli.py','--name','Alice']))
+record('script compter_mots',command(['scripts_autonomes/compter_mots.py']))
 assert 'usage:' in command(['scripts_autonomes/hello_cli.py','--help'])
 record('script autonome',command(['scripts_autonomes/standardisation.py']))
 record('CLI standardisation',command(['scripts_autonomes/standardisation_cli.py','1','2','3','4']))

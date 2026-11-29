@@ -2,6 +2,17 @@
 
 Les durées ci-dessous concernent la recherche des participants. Prévoir une courte restitution dans les créneaux du déroulé. Donner d’abord l’objectif et le résultat attendu, puis distribuer les indices un à un. Constituer si possible des binômes de niveaux différents. Les extensions ne conditionnent pas la réussite du socle.
 
+## Accès aux corrigés
+
+Les quatre TP effectués dans un notebook ont chacun un corrigé complet, autonome et exécuté :
+
+- [Matplotlib : nuage des pétales, sauvegarde PNG et boîte à moustaches](../demo/exercices/correction/2.1_correction_matplotlib.ipynb).
+- [Texte : fonction compter_mots, script et extension ponctuation/accents](../demo/exercices/correction/3.6_correction_manipulation_string.ipynb).
+- [Nettoyage RH : CSV nettoyé, rejets et signalements](../demo/exercices/correction/3.1_correction_lire_corriger_erreurs_fichier.ipynb).
+- [Classes : carré, produit scalaire et entrées invalides](../demo/exercices/correction/4.1_correction_classe.ipynb).
+
+Les TP venv, package et CLI se font au terminal ; leurs commandes de correction figurent dans les sections correspondantes ci-dessous.
+
 ## TP venv — 30 minutes — diapositive 37
 
 Depuis le terminal, à la racine du dépôt ([guide venv](guide_venv_corrige.pdf)) :
@@ -30,6 +41,8 @@ Sous **PowerShell**, remplacer l'activation par `.\venv2\Scripts\Activate.ps1`.
 **Objectif** : choisir les variables et rendre une visualisation lisible.
 
 **Départ** : le nuage du notebook `demo/2.1_DEMO_matplotlib.ipynb`, sur les données iris déjà chargées.
+
+**Corrigé complet** : [notebook Matplotlib](../demo/exercices/correction/2.1_correction_matplotlib.ipynb), avec les graphiques et les sorties enregistrés. La figure « Anatomy of a figure » est intégrée à la démonstration et au corrigé, avec sa source officielle ; sa consultation ne nécessite pas de connexion.
 
 **Résultat attendu** : nuage longueur/largeur des pétales, couleurs par espèce, axes en cm, titre, légende et fichier PNG dans output. Une boîte à moustaches permet la comparaison en extension.
 
@@ -61,6 +74,8 @@ fig.savefig(output / 'petales.png', dpi=150)
 **Objectif** : extraire une fonction d’un notebook et l’utiliser dans un script.
 
 **Départ** : `demo/3.6_DEMO_manipulation_string.ipynb`, cellules Counter.
+
+**Corrigé complet** : [notebook texte et script](../demo/exercices/correction/3.6_correction_manipulation_string.ipynb) et [script compter_mots.py](../scripts_autonomes/compter_mots.py), exécutable depuis la racine avec `python scripts_autonomes/compter_mots.py`.
 
 **Résultat attendu** : `compter_mots(texte)` renvoie un Counter, sans élément vide dû aux espaces multiples. Le script affiche son résultat sans demander de vraie donnée personnelle.
 
@@ -133,6 +148,28 @@ if __name__ == '__main__':
 3. Ajouter une fonction courte et une docstring utile, puis vérifier un résultat connu dans un autre processus.
 4. `python -m build --wheel ./package` écrit dans `package/dist/`.
 
+**Corrigé d’exemple** : ajouter cette fonction dans `package/src/operations_basiques/operations.py`. `collections` appartient à la bibliothèque standard ; aucune dépendance supplémentaire n’est nécessaire.
+
+```python
+from collections import Counter
+
+
+def compter_mots(texte):
+    """Compte les mots sans distinguer la casse, en séparant sur les blancs."""
+    return Counter(texte.casefold().split())
+```
+
+Depuis la racine du dépôt, dans l’environnement de formation actif :
+
+```bash
+python -m pip install -e ./package
+python package/scripts/demo_package_basic.py 2 3
+python -c "from operations_basiques.operations import compter_mots; print(compter_mots('Bonjour   Python bonjour'))"
+python -m build --wheel ./package
+```
+
+**Sorties attendues** : `Multiplication de 2 et 3 : 6`, puis `Counter({'bonjour': 2, 'python': 1})`. La dernière commande produit `package/dist/operations_basiques-0.1.0-py3-none-any.whl`.
+
 **Extension** : adapter hello_cli pour appeler la fonction du package. Si l’on choisit de déplacer standardisation à la place, il faut déclarer NumPy dans les dépendances du package et changer les imports ; ce déplacement est une extension, le corrigé de base conserve un package sans dépendance.
 
 ## Mise en pratique CLI — 20 minutes — slide 125
@@ -144,6 +181,18 @@ if __name__ == '__main__':
 **Résultat attendu** : appel sans argument, `--name Alice`, `--help`, puis standardisation de 1 2 3 4 avec moyenne proche de 0 et écart-type proche de 1. Une série constante doit être refusée avec un message compréhensible.
 
 **Indices progressifs** : 1. lire `add_argument` ; 2. retrouver `args.name` ; 3. suivre l’import de la fonction commune ; 4. modifier une option à la fois.
+
+**Corrigé** : [hello_cli.py](../scripts_autonomes/hello_cli.py) et [standardisation_cli.py](../scripts_autonomes/standardisation_cli.py) contiennent les implémentations complètes. Depuis la racine :
+
+```bash
+python scripts_autonomes/hello_cli.py
+python scripts_autonomes/hello_cli.py --name Alice
+python scripts_autonomes/hello_cli.py --help
+python scripts_autonomes/standardisation_cli.py 1 2 3 4
+python scripts_autonomes/standardisation_cli.py 4 4
+```
+
+**Sorties attendues** : `Hello world!`, `Hello Alice!`, l’aide, puis `[-1.341641, -0.447214, 0.447214, 1.341641]` avec une moyenne proche de 0 et un écart-type proche de 1. Le dernier appel affiche une erreur sur la série constante et se termine avec le code 2 : ce refus est attendu.
 
 **Extension** : brancher la fonction créée dans le TP package sur une CLI. Pour un CSV, refuser les données invalides plutôt que les éliminer silencieusement.
 
