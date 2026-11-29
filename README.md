@@ -39,6 +39,8 @@ Dans Codespaces, ouvre le port **8501** depuis l'onglet **Ports**.
 
 Données : `data/`. Résultats : `output/`.
 
+Démo formateur en local : [BigFrames avec le jeu public Penguins](demo/3.5_DEMO_bigframes_penguins.ipynb). Elle utilise un compte Google Cloud et un projet BigQuery ; elle se lance séparément du parcours hors ligne. Les participants peuvent consulter les résultats enregistrés sans exécuter les requêtes.
+
 <a id="corriges-des-tp"></a>
 ## Corrigés des TP
 
