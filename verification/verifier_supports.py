@@ -11,6 +11,8 @@ parser.add_argument('--notebooks-only', action='store_true',
                     help='Exécuter uniquement les notebooks et le contrôle de standardisation.')
 parser.add_argument('--save-corrections', action='store_true',
                     help='Enregistrer les sorties exécutées dans les notebooks de correction.')
+parser.add_argument('--save-notebooks', action='store_true',
+                    help='Enregistrer les sorties exécutées de tous les notebooks vérifiés.')
 options = parser.parse_args()
 
 REPO=Path(__file__).resolve().parents[1]
@@ -24,8 +26,8 @@ def record(test,details):
     results.append({'test':test,'resultat':'OK','details':details})
     (DEST/'progression_tests.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
     print(test,':',details,flush=True)
-def command(args,expected=0,cwd=REPO):
-    p=subprocess.run([sys.executable,*args],cwd=cwd,capture_output=True,text=True,encoding='utf-8',errors='replace')
+def command(args,expected=0,cwd=REPO,executable=None):
+    p=subprocess.run([executable or sys.executable,*args],cwd=cwd,capture_output=True,text=True,encoding='utf-8',errors='replace',env={**os.environ,'PYTHONUTF8':'1'})
     if p.returncode!=expected:raise AssertionError(f'{args}: {p.returncode}\n{p.stdout}\n{p.stderr}')
     return p.stdout.strip()
 
@@ -50,6 +52,7 @@ ksm=KernelSpecManager(kernel_dirs=[str(kernelroot)])
 
 def execute(path,mode='normal',prelude=''):
     nb=nbformat.read(path,as_version=4)
+    nbformat.validate(nb)
     if prelude:nb.cells.insert(0,nbformat.v4.new_code_cell(prelude))
     km=KernelManager(kernel_name='formation_validation',kernel_spec_manager=ksm)
     client=NotebookClient(nb,km=km,timeout=180,resources={'metadata':{'path':str(path.parent)}},skip_cells_with_tag='exercice-a-completer')
@@ -60,8 +63,26 @@ def execute(path,mode='normal',prelude=''):
     for i,c in enumerate(nb.cells,1):
         for output in c.get('outputs',[]):
             if output.output_type=='error':
-                assert 'erreur-volontaire' in c.metadata.get('tags',[]),(path,i,output)
-                erreurs.append((i,output.ename))
+                raise AssertionError((path, i, output))
+    if path.name == '3.2_DEMO_sqlite.ipynb':
+        import sqlite3
+        with sqlite3.connect(REPO/'output/example.db') as connexion:
+            assert connexion.execute('SELECT COUNT(*) FROM actions').fetchone()[0] == 12
+            effectif, moyenne = connexion.execute('SELECT COUNT(*), AVG(prix) FROM transactions_massives').fetchone()
+            assert effectif == 1_000_000 and 20 < moyenne < 95
+        sorties = '\n'.join(o.get('text', '') for c in nb.cells for o in c.get('outputs', []) if o.output_type == 'stream')
+        assert 'Lots lus : 20' in sorties and 'Lots lus : 100' in sorties
+        moyennes = [ligne for ligne in sorties.splitlines() if ligne.startswith('Prix moyen :')]
+        assert len(moyennes) == 2 and moyennes[0] == moyennes[1]
+        assert moyennes[0] == f'Prix moyen : {moyenne:.4f}'
+    if path.name == '3.4_DEMO_pickle.ipynb':
+        message = "Du code s'exécute pendant le chargement du Pickle !"
+        cellule_dump = next(c for c in nb.cells if 'contenu = pickle.dumps' in c.source)
+        cellule_load = next(c for c in nb.cells if 'pickle.loads(contenu)' in c.source)
+        texte = lambda cellule: ''.join(o.get('text', '') for o in cellule.get('outputs', []))
+        assert message not in texte(cellule_dump) and message in texte(cellule_load)
+    if prelude:
+        nb.cells.pop(0)  # Ne pas enregistrer les simulations dans les supports.
     record(str(path.relative_to(REPO))+' ['+mode+']',{'noyau_neuf':True,'erreurs_pedagogiques':erreurs})
     return nb
 
@@ -85,11 +106,31 @@ notebooks=[REPO/path for path in (
     'demo/exercices/correction/3.1_correction_lire_corriger_erreurs_fichier.ipynb',
     'demo/exercices/correction/3.6_correction_manipulation_string.ipynb',
     'demo/exercices/correction/4.1_correction_classe.ipynb',
+    'demo/codes_additionnels/3.3_DEMO_apicall_requests.ipynb',
 )]
+slumber_prelude = (
+    "import json\nfrom pathlib import Path\nfrom unittest.mock import patch\n"
+    f"exemple = json.loads(Path({str(REPO/'data/geocodage_secours.json')!r}).read_text(encoding='utf-8'))\n"
+    "patcher = patch('slumber.Resource.get', return_value=exemple)\npatcher.start()"
+)
 for path in notebooks:
-    nb = execute(path)
-    if options.save_corrections and path.parent.name == 'correction':
+    principal_api = path == REPO/'demo/3.3_DEMO_apicall.ipynb'
+    nb = execute(path, 'réponse simulée' if principal_api else 'normal', slumber_prelude if principal_api else '')
+    if options.save_notebooks or (options.save_corrections and path.parent.name == 'correction'):
         nbformat.write(nb, path)
+
+for path in (REPO/'demo').rglob('*.ipynb'):
+    nb = nbformat.read(path, as_version=4)
+    for cellule in nb.cells:
+        if cellule.cell_type == 'code' and 'ROOT = next(' in cellule.source:
+            assert 'preparation-technique' in cellule.metadata.get('tags', []), path
+            import ast
+            arbre = ast.parse(cellule.source)
+            assert not any(isinstance(n, (ast.ClassDef, ast.FunctionDef)) for n in ast.walk(arbre)), path
+    if path.name == '4.2_DEMO_fonction.ipynb':
+        assert not any('erreur-volontaire' in c.metadata.get('tags', []) for c in nb.cells)
+        assert 'ERREUR VOLONTAIRE' not in '\n'.join(c.source for c in nb.cells)
+record('préparation et fonctions', 'préambules isolés ; aucune cellule en erreur dans le parcours')
 
 if options.notebooks_only:
     (DEST/'resultats_notebooks.json').write_text(
@@ -105,13 +146,18 @@ for name in ['2.2_DEMO_Plotly.ipynb','3.2_DEMO_sqlite.ipynb','3.4_DEMO_pickle.ip
     if old is not None:assert old==(REPO/'output/cereal_reporting.html').read_bytes()
 record('rapport Plotly','rapport identique octet par octet après deux noyaux indépendants, 7 graphiques')
 
-api=REPO/'demo/3.3_DEMO_apicall.ipynb'
+api_principale=REPO/'demo/3.3_DEMO_apicall.ipynb'
+api=REPO/'demo/codes_additionnels/3.3_DEMO_apicall_requests.ipynb'
 os.environ.pop('FORMATION_HORS_LIGNE',None)
+nb_principal=execute(api_principale,'Slumber réseau réel')
+if options.save_notebooks:
+    nbformat.write(nb_principal,api_principale)
 nb=execute(api,'réseau réel')
 apiout='\n'.join(o.get('text','') for c in nb.cells for o in c.get('outputs',[]) if o.output_type=='stream')
 (DEST/'appel_api_reel.txt').write_text(apiout,encoding='utf-8')
 execute(api,'réponse vide',"from unittest.mock import Mock, patch\nimport requests\nmock = Mock()\nmock.json.return_value = {'type': 'FeatureCollection', 'features': []}\npatcher = patch('requests.get', return_value=mock)\npatcher.start()")
 execute(api,'erreur HTTP',"from unittest.mock import Mock, patch\nimport requests\nmock = Mock()\nmock.raise_for_status.side_effect = requests.HTTPError('HTTP simulé')\npatcher = patch('requests.get', return_value=mock)\npatcher.start()")
+execute(api,'erreur réseau',"from unittest.mock import patch\nimport requests\npatcher = patch('requests.get', side_effect=requests.ConnectionError('Réseau simulé indisponible'))\npatcher.start()")
 
 record('CLI hello défaut',command(['scripts_autonomes/hello_cli.py']))
 record('CLI hello nom',command(['scripts_autonomes/hello_cli.py','--name','Alice']))
@@ -134,11 +180,15 @@ record('application -m',command(['-m','mon_application']))
 record('demo_script',command(['scripts_autonomes/demo_script.py','2','3']))
 record('build wheel',command(['-m','build','--wheel'],cwd=REPO/'package'))
 wheel=next((REPO/'package/dist').glob('*.whl'))
-command(['-m','pip','install','--force-reinstall','--no-deps',str(wheel)])
-# Import depuis un dossier sans source du package et avec l'option -I.
-record('import wheel isolé',command(['-I','-c',"from operations_basiques.operations import multiplier,diviser;assert multiplier(2,3)==6;assert diviser(6,3)==2;print('6 et 2 : OK')"],cwd=DEST))
-record('script package',command(['package/scripts/demo_package_basic.py','2','3']))
-record('autre script package',command(['package/scripts/demo_script.py']))
+# Tester la wheel dans un environnement temporaire : -I exclut le profil
+# utilisateur, même lorsque le vérificateur est lancé hors d'un venv.
+venv_package=kernelroot/'package_validation'
+command(['-m','venv',str(venv_package)])
+python_package=str(venv_package/('Scripts/python.exe' if os.name=='nt' else 'bin/python'))
+command(['-m','pip','install','--no-deps',str(wheel)],executable=python_package)
+record('import wheel isolé',command(['-I','-c',"from operations_basiques.operations import multiplier,diviser;assert multiplier(2,3)==6;assert diviser(6,3)==2;print('6 et 2 : OK')"],cwd=DEST,executable=python_package))
+record('script package',command(['package/scripts/demo_package_basic.py','2','3'],executable=python_package))
+record('autre script package',command(['package/scripts/demo_script.py'],executable=python_package))
 
 from streamlit.testing.v1 import AppTest
 app=AppTest.from_file(str(REPO/'demo/BONUS/DEMO_streamlit_local.py'),default_timeout=60).run()
@@ -164,7 +214,7 @@ try:
     record('Streamlit serveur local','HTTP 200 sur le port 8501 ; forwarding Codespaces non testé')
 finally:server.terminate();server.wait(timeout=15)
 
-versions={p:metadata.version(p) for p in ['numpy','pandas','matplotlib','seaborn','plotly','scipy','scikit-learn','requests','psutil','Unidecode','streamlit','ipykernel','nbformat','nbclient','build','setuptools']}
+versions={p:metadata.version(p) for p in ['numpy','pandas','SQLAlchemy','slumber','matplotlib','seaborn','plotly','scipy','scikit-learn','requests','psutil','Unidecode','streamlit','ipykernel','nbformat','nbclient','build','setuptools']}
 (DEST/'resultats_code.json').write_text(json.dumps({'python':sys.version,'plateforme':sys.platform,'executable':sys.executable,'versions':versions,'tests':results},ensure_ascii=False,indent=2),encoding='utf-8')
 (DEST/'versions_transitives_windows.txt').write_text(command(['-m','pip','freeze']),encoding='utf-8')
 record('pip check',command(['-m','pip','check']))

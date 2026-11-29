@@ -1,0 +1,40 @@
+{
+  "sources_retenues": [
+    "demo/2.1_DEMO_matplotlib.ipynb",
+    "demo/2.2_DEMO_Plotly.ipynb",
+    "demo/3.1_DEMO_objets_occupation_memoire.ipynb",
+    "demo/3.2_DEMO_sqlite.ipynb",
+    "demo/3.3_DEMO_apicall.ipynb",
+    "demo/3.4_DEMO_pickle.ipynb",
+    "demo/3.6_DEMO_manipulation_string.ipynb",
+    "demo/4.1_DEMO_itertools.ipynb",
+    "demo/4.2_DEMO_fonction.ipynb",
+    "demo/4.3_DEMO_classe.ipynb",
+    "demo/exercices/3.1_exercice_lire_corriger_erreurs_fichier.ipynb",
+    "demo/exercices/correction/3.1_correction_lire_corriger_erreurs_fichier.ipynb",
+    "demo/exercices/4.1_exercice_classe.ipynb",
+    "demo/exercices/correction/4.1_correction_classe.ipynb",
+    "demo/exercices/correction/2.1_correction_matplotlib.ipynb",
+    "demo/exercices/correction/3.6_correction_manipulation_string.ipynb",
+    "demo/BONUS/DEMO_streamlit_local.py",
+    "scripts_autonomes/hello_cli.py",
+    "scripts_autonomes/demo_script.py",
+    "scripts_autonomes/standardisation.py",
+    "scripts_autonomes/standardisation_cli.py",
+    "data/iris.json",
+    "data/cereal/cereal_data.csv",
+    "data/exercice_RH/JOBS_jouet_aparse.csv",
+    "package/pyproject.toml",
+    "package/README.md",
+    "package/scripts/demo_package_basic.py",
+    "package/scripts/demo_script.py",
+    "package/src/operations_basiques/operations.py",
+    "package/src/operations_basiques/__init__.py"
+  ],
+  "complements": [
+    "demo/codes_additionnels/3.3_DEMO_apicall_requests.ipynb"
+  ],
+  "exclus": "Notebooks des diapositives masquées, bigfile, autres BONUS et supports non cités.",
+  "parcours": "Démonstration SQLite : lecture complète et par lots pandas ; API principale avec Slumber ; exercices regex simples puis liste de zones facultative.",
+  "nouveaux": "scripts_autonomes/__init__.py, mon_application, réponse JSON de secours, démarrage et validation ; complément API requests conservé."
+}

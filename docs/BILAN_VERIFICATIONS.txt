@@ -1,78 +1,44 @@
-FORMATION PYTHON — BILAN DES CORRECTIONS ET VÉRIFICATIONS
-24 novembre 2026
+FORMATION PYTHON — SUPPORTS CORRIGÉS
+Mise à jour du 29 novembre 2026
 
-Périmètre confirmé dans le PowerPoint : 166 diapositives, 118 visibles, 48 masquées.
-89 diapositives visibles ont été corrigées ou allégées. L’ordre, les grandes rubriques,
-les masques, le thème, les polices et les éléments de marque sont conservés.
-Les 48 diapositives masquées et 143 parties liées à leur contenu restent identiques
-octet par octet. La slide 158, masquée, est préservée. Les originaux restent intacts.
+DIAPORAMA
+Fichier final : formation_python_2_jours_corrigee.pptx
+Version locale actuelle conservée : 174 diapositives,
+122 visibles et 52 masquées.
+Retouches : 54 (SQLite), 63–64 (compléments API masqués), 66 (Slumber), 88 (nettoyage RH).
+Seules ces cinq parties XML changent. Les autres parties, l'ordre, les états
+visibles/masqués, les médias, le thème et les modèles restent identiques.
+Rendu natif PowerPoint de toutes les diapositives visibles et des cinq modifiées.
+Aucun dépassement vertical dans les zones de texte modifiées.
+Aperçu PDF régénéré : 122 pages.
 
-La copie de code suit les activités visibles : 10 démonstrations, 2 énoncés, 2 corrigés,
-Streamlit dans BONUS, scripts, package et données nécessaires. Les autres supports
-non annoncés, dont sqlite_v2, bigfile, TP regex masqué et autres BONUS, sont exclus.
+PARCOURS
+- Démonstration SQLite sous son nom habituel : lecture complète puis lots pandas.
+  Manipulation corrigée : 20 lots de 50 000 puis 100 lots de 10 000 lignes,
+  pour un million de transactions, avec le même prix moyen affiché.
+- Ancien déroulé API avec Slumber et URL actuelle dans le parcours principal.
+  Notebook requests conservé dans codes_additionnels, avec son secours local.
+- Préambules techniques isolés dans une cellule distincte avant leur utilisation.
+- Pickle : exemple local montrant un print déclenché lors de la reconstruction.
+- Regex : téléphone 03 d'abord, liste de zones facultative ensuite, puis @sfr.com.
+  Énoncés, cas acceptés/refusés et corrigés exécutés. Les préfixes sont historiques.
+- Fonctions : exemples valides sans erreurs volontaires ; validations communes conservées.
+- Objets et classes : commentaires courts ajoutés.
+- Nettoyage RH : quatre étapes, réglages et fonction de nettoyage fournis.
+  1 027 acceptés + 3 rejets = 1 030 ; 999 conservé ; un Job absent signalé.
+  Les répétitions d'ID sont conservées.
+- README, guide formateur, déroulé, manifeste et vérificateur actualisés.
 
-PRINCIPAUX CHANGEMENTS
+VÉRIFICATION
+45 contrôles réussis, dont 26 exécutions en noyaux neufs.
+16 notebooks du parcours et un complément requests, sans cellule en erreur.
+Relances SQLite, Pickle, classe et Plotly ; scénarios API vide, HTTP et réseau.
+Appels réels Slumber et requests ; CLI, package installé dans un environnement
+temporaire, Streamlit AppTest et serveur local. pip check sans conflit dans
+l'environnement isolé de validation Python 3.11.4.
+Les sorties des notebooks sont enregistrées. Aucun dépôt distant n'a été modifié.
 
-- RH : lecture CSV multiligne, nettoyage après lecture, rejets conservés sans troncature.
-  Résultat : 1 027 acceptés + 3 rejets = 1 030 enregistrements hors en-tête.
-  999;2;01/06/2013 est préservé ; le Job vide de 1001 reste vide et signalé.
-  Les ID répétés sont conservés : aucune règle d’unicité n’a été ajoutée.
-- Standardisation : fonction commune, entrée préservée, float explicite, ddof=0,
-  refus des entrées invalides et des constantes. Classe stable à la relance, CLI commune.
-  _sqrt ne récursive plus sur les entrées négatives.
-- Visualisation : progression Matplotlib courte, Axes explicites, paramètres actualisés,
-  densité correctement nommée. Plotly signale sugars négatif et réécrit le rapport HTML.
-- SQLite : commit, fermeture, contrôle depuis une autre connexion et dates clarifiées.
-  Pickle : correspondance sépales/pétales corrigée et fichiers gérés avec with.
-  Mémoire : 500 000 float64 alloués, grand volume seulement estimé.
-- API : endpoint Géoplateforme, requests, timeout, contrôle HTTP, réponse vide et secours
-  JSON local identifié. Chaînes / itertools : split(), regex brutes, islice et moyenne corrigés.
-  Streamlit : lancement réel, quatre curseurs, aléatoire fixé et graphique des votes.
-- Package simple conservé ; chemin personnel retiré du script de démo. Le backend
-  exige setuptools>=77.0.3 pour la licence SPDX existante. Première CLI : hello_cli,
-  puis réemploi de la standardisation. Petite application lancée avec python -m.
-
-Les erreurs pédagogiques des cellules 8 et 17 du notebook de fonctions sont conservées,
-commentées et vérifiées : TypeError et UFuncTypeError. Les entrées invalides du TP classes
-servent à l’extension ; son corrigé montre leur traitement. Les autres défauts étaient involontaires.
-
-Les slides denses et les captures Python 2 ont été remplacées par des exemples courts.
-Chaque TP dispose d’un objectif, d’une durée, d’un point de départ, d’un résultat attendu,
-d’indices et d’une extension. La pratique Matplotlib réutilise le notebook annoncé.
-Le déroulé prévoit deux jours de 6 h 30. Le guide venv tient sur deux pages ; la copie
-intégrée à la slide 31 est identique au PDF autonome, sans page blanche ni chemin personnel.
-
-VALIDATION RÉELLE
-
-Windows, Python 3.11.4, venv neuf sans packages hérités ; requirements installées,
-pip check sans conflit. Les versions directes et transitives testées sont documentées.
-12 notebooks de démonstration/corrigés exécutés entièrement. Deux énoncés parcourus,
-avec trois cellules de tests du modèle classes exclues car à compléter par les participants.
-21 exécutions en noyaux neufs au total, avec relances et scénarios API.
-
-Contrôles de résultats : conservation RH, relecture identique, standardisation et cas limites,
-copie de l’entrée, classe stable, _sqrt, 13 lignes SQLite persistées, aller-retour Pickle,
-rapport Plotly identique octet par octet. Corrigés courts Matplotlib et compter_mots exécutés.
-API réelle : réponse HTTP reçue ; réponse vide et erreur HTTP simulées, secours local exécuté.
-Commandes venv et activation PowerShell, scripts, aides CLI, codes de sortie et CSV invalide
-vérifiés. Wheel construite, installée et importée avec résultats connus ; mode éditable testé.
-Streamlit : quatre curseurs, bornes et relance par AppTest ; HTTP 200 local sur le port 8501.
-
-PPTX ouvert en lecture seule dans PowerPoint 16 ; rendu natif des 118 slides visibles,
-inspection visuelle et corrections de mise en page. Dernier contrôle : aucun dépassement
-vertical dans les zones corrigées. Guide PDF également inspecté. L’aperçu PDF contient
-118 images ; le PPTX conserve le contenu éditable et les diapositives masquées.
-
-LIMITES
-
-Aucun véritable Codespace Linux n’a été testé. Les commandes Bash ont été relues,
-sans exécution Linux. Avant la session, vérifier l’installation, le noyau VS Code et
-la redirection du port 8501 dans le Codespace réellement retenu. Aucun dépôt distant modifié.
-L’ouverture OLE par clic n’a pas été testée ; son PDF a été extrait et comparé au guide livré.
-L’API et les téléchargements restent dépendants du réseau ; une réponse locale est fournie.
-Le gel Windows est une trace de validation, pas un fichier d’installation Linux.
-
-Les preuves sont dans verification/ : résultats code, contrôles complémentaires, préservation
-du PowerPoint, contrôle final et empreintes. Le dépôt livre un validateur portable.
-Les références officielles Python, NumPy, Matplotlib, Seaborn, IGN, Streamlit, setuptools
-et GitHub sont reliées dans le README ; les signatures installées ont également été contrôlées.
+Les commandes Bash et le forwarding Codespaces n'ont pas été exécutés dans
+un Codespace réel. Les appels API du parcours principal nécessitent Internet.
+Compte rendu portable : verification/retouches_2026_11_29.json.
+Le diaporama et son aper?u PDF sont dans docs/.

@@ -14,10 +14,14 @@ JOUR 1 — EXPLORER, LIRE ET NETTOYER
 11:40–12:30  Matplotlib : 25 min de démo, 20 min de TP, 5 min de restitution (35–38).
 12:30–13:30  Déjeuner.
 13:30–14:00  Plotly et rapport reproductible ; Streamlit et ses curseurs (37–40).
-14:00–14:40  Objets en mémoire, calcul par blocs, démo SQLite (41–49 visibles).
-14:40–15:10  API, réponse JSON, sauvegarde et Pickle (56–65 visibles).
+14:00–14:40  Objets en mémoire, calcul par blocs, démo SQLite et manipulation de 5 min
+              sur la taille des lots (diapositive SQLite : position 54 du PPTX corrigé).
+14:40–15:10  API avec Slumber, réponse JSON, sauvegarde et Pickle.
+              Complément requests disponible en référence ; exemple local de reconstruction Pickle.
 15:10–15:25  Pause.
-15:25–16:05  Chaînes / regex : 20 min de démo, TP texte 15 min, retour 5 min (72–79).
+15:25–16:05  Chaînes / regex : 10 min de démo, téléphone 03 et e-mail @sfr.com
+              (5 min chacun), TP texte 15 min, retour 5 min.
+              Pour les plus rapides : extension facultative avec une liste de zones.
 16:05–16:50  TP nettoyage RH, 45 min (80).
 16:50–17:00  Vérification commune : comptages, rejets, enregistrement 999, Job absent.
 
@@ -25,7 +29,7 @@ JOUR 2 — RÉUTILISER, DISTRIBUER ET EXÉCUTER
 
 09:00–09:15  Réactivation des acquis, reprise d’un point bloquant.
 09:15–09:40  Itérables et itertools : parcours courts, sommes et moyennes (81–88).
-09:40–10:30  Fonctions, exceptions, pandas, standardisation commune (89–97 visibles).
+09:40–10:30  Fonctions, pandas, standardisation commune ; exemples valides sans erreurs volontaires.
 10:30–10:45  Pause.
 10:45–11:10  Classes, références, méthode et état ; démo Standardisation (100–104 visibles).
 11:10–11:55  TP classes, 45 min (105).
