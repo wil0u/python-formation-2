@@ -6,7 +6,7 @@ Les durées ci-dessous concernent la recherche des participants. Prévoir une co
 
 Les quatre TP effectués dans un notebook ont chacun un corrigé complet, autonome et exécuté :
 
-- [Matplotlib : nuage des pétales, sauvegarde PNG et boîte à moustaches](../demo/exercices/correction/2.1_correction_matplotlib.ipynb).
+- [Matplotlib : première courbe guidée et extensions iris](../demo/exercices/correction/2.1_correction_matplotlib.ipynb).
 - [Texte : fonction compter_mots, script et extension ponctuation/accents](../demo/exercices/correction/3.6_correction_manipulation_string.ipynb).
 - [Nettoyage RH : CSV nettoyé, rejets et signalements](../demo/exercices/correction/3.1_correction_lire_corriger_erreurs_fichier.ipynb).
 - [Classes : carré, produit scalaire et entrées invalides](../demo/exercices/correction/4.1_correction_classe.ipynb).
@@ -38,36 +38,56 @@ Sous **PowerShell**, remplacer l'activation par `.\venv2\Scripts\Activate.ps1`.
 
 ## TP Matplotlib — 20 minutes — slide 38
 
-**Objectif** : choisir les variables et rendre une visualisation lisible.
+Le créneau propose **un premier exercice guidé de 10 minutes pour tous**, puis des extensions facultatives pour les participants plus rapides.
 
-**Départ** : le nuage du notebook `demo/2.1_DEMO_matplotlib.ipynb`, sur les données iris déjà chargées.
+**Départ** : [notebook Matplotlib](../demo/2.1_DEMO_matplotlib.ipynb), qui commence directement par l’exercice débutant. Deux listes de cinq valeurs sont fournies ; aucune préparation de données n’est demandée.
 
-**Corrigé complet** : [notebook Matplotlib](../demo/exercices/correction/2.1_correction_matplotlib.ipynb), avec les graphiques et les sorties enregistrés. La figure « Anatomy of a figure » est intégrée à la démonstration et au corrigé, avec sa source officielle ; sa consultation ne nécessite pas de connexion.
+**Corrigé complet** : [notebook Matplotlib corrigé](../demo/exercices/correction/2.1_correction_matplotlib.ipynb), dans le même ordre : première courbe, puis extensions iris. Les graphiques et sorties sont enregistrés. La figure « Anatomy of a figure » reste disponible hors ligne comme repère.
 
-**Résultat attendu** : nuage longueur/largeur des pétales, couleurs par espèce, axes en cm, titre, légende et fichier PNG dans output. Une boîte à moustaches permet la comparaison en extension.
+### Exercice 1 — Ma première courbe — 10 minutes
 
-**Indices progressifs** :
+**Objectif** : exécuter un tracé déjà fourni et lui ajouter un titre et les noms des axes.
 
-1. Remplacer `sepal length (cm)` et `sepal width (cm)` par `petal length (cm)` et `petal width (cm)`.
-2. Garder `fig, ax = plt.subplots()` et la boucle sur les espèces.
-3. `ax.set(...)`, puis créer output avec pathlib et appeler `fig.savefig(...)`.
+**Consignes** :
 
-**Exemple de corrigé court**, à exécuter après le chargement d’iris dans le même notebook :
+1. Exécuter la cellule fournie : les jours et les températures sont déjà dans deux listes et la courbe est déjà tracée.
+2. Compléter les trois chaînes vides des lignes `ax.set_title(...)`, `ax.set_xlabel(...)` et `ax.set_ylabel(...)`.
+3. Relancer la cellule et indiquer quel jour la température est la plus élevée.
+
+**Attendu** : cinq points, le titre « Température sur cinq jours », les axes « Jour » et « Température (°C) ». La valeur maximale est 22 °C au jour 4.
+
+**Indices progressifs** : repérer les trois lignes à compléter ; écrire les textes entre guillemets ; relancer la cellule entière.
+
+**Corrigé du premier exercice** :
 
 ```python
-from pathlib import Path
-fig, ax = plt.subplots(figsize=(8, 4), layout='constrained')
-for classe, espece in enumerate(iris.target_names):
-    groupe = df[df['target'] == classe]
-    ax.scatter(groupe['petal length (cm)'], groupe['petal width (cm)'], label=espece)
-ax.set(xlabel='Longueur du pétale (cm)', ylabel='Largeur du pétale (cm)', title='Pétales par espèce')
-ax.legend()
-output = Path('../output') if Path.cwd().name == 'demo' else Path('output')
-output.mkdir(exist_ok=True)
-fig.savefig(output / 'petales.png', dpi=150)
+import matplotlib.pyplot as plt
+
+jours = [1, 2, 3, 4, 5]
+temperatures = [18, 20, 19, 22, 21]
+
+fig, ax = plt.subplots()
+ax.plot(jours, temperatures, marker='o')
+ax.set_title("Température sur cinq jours")
+ax.set_xlabel("Jour")
+ax.set_ylabel("Température (°C)")
+plt.show()
+
 ```
 
-**Extension** : comparer la distribution de la longueur des pétales entre espèces. Demander pourquoi l’histogramme de densité ne donne pas directement un pourcentage par barre.
+**Animation** : laisser tous les participants obtenir cette première courbe avant la restitution. Les personnes qui terminent peuvent poursuivre avec l’extension 1. La réussite du premier exercice suffit pour le socle.
+
+### Extension 1 facultative — Les pétales des iris — 10 minutes
+
+L’ancien exercice devient cette extension. Reprendre le nuage des sépales des démonstrations complémentaires et utiliser `petal length (cm)` et `petal width (cm)`.
+
+**Attendu** : un nuage longueur/largeur des pétales, une couleur par espèce, les axes en cm, un titre, une légende et le fichier `output/petales.png`.
+
+**Indices** : garder `fig, ax = plt.subplots()` et la boucle sur les espèces ; utiliser `ax.set(...)` et `ax.legend()` ; créer le dossier output et appeler `fig.savefig(...)` avant `plt.show()`.
+
+### Extension 2 facultative — Comparer les distributions
+
+Comparer la longueur des pétales entre espèces avec une boîte à moustaches. Le corrigé conserve cette solution et la sauvegarde dans `output/petales_par_espece.png`.
 
 ## TP texte et script — 15 minutes — slides 2 et 79
 

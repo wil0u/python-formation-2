@@ -46,7 +46,7 @@ Chaque TP réalisé dans un notebook dispose d’un **notebook de correction aut
 
 | TP | Énoncé | Corrigé |
 | --- | --- | --- |
-| Matplotlib | [Démonstration et TP](demo/2.1_DEMO_matplotlib.ipynb) | [Notebook corrigé : pétales, PNG et boîte à moustaches](demo/exercices/correction/2.1_correction_matplotlib.ipynb) |
+| Matplotlib | [Démonstration et TP](demo/2.1_DEMO_matplotlib.ipynb) | [Notebook corrigé : première courbe guidée et extensions iris](demo/exercices/correction/2.1_correction_matplotlib.ipynb) |
 | Texte et script | [Démonstration et TP](demo/3.6_DEMO_manipulation_string.ipynb) | [Notebook corrigé](demo/exercices/correction/3.6_correction_manipulation_string.ipynb) · [Script compter_mots.py](scripts_autonomes/compter_mots.py) |
 | Nettoyage RH | [Notebook d’exercice](demo/exercices/3.1_exercice_lire_corriger_erreurs_fichier.ipynb) | [Notebook corrigé](demo/exercices/correction/3.1_correction_lire_corriger_erreurs_fichier.ipynb) |
 | Classes | [Notebook d’exercice](demo/exercices/4.1_exercice_classe.ipynb) | [Notebook corrigé](demo/exercices/correction/4.1_correction_classe.ipynb) |
